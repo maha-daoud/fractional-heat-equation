@@ -86,13 +86,13 @@ This approach provides the exact time evolution of the spatially discrete Fourie
 
 ### Spatio-Temporal Evolution
 
-![Fractional diffusion](results/fractional_heat_log_heatmaps.gif)
+![Fractional diffusion](Results/fractional_heat_log_heatmaps.gif)
 
 The simulations illustrate the influence of the fractional order on the diffusion process using a common logarithmic color scale.
 
 ### Comparison of Solution Profiles
 
-![Solution profiles](results/fractional_heat_cross_sections.gif)
+![Solution profiles](Results/fractional_heat_cross_sections.gif)
 
 Comparison of the solution profiles along y = 0, highlighting the differences in spatial decay between classical and fractional diffusion.
 
@@ -121,7 +121,7 @@ Run the script:
 python fractional_heat_spectral.py
 ```
 
-The generated figures and animations are saved in the `Results` directory.
+The generated figures and animations are saved in the `results` directory.
 
 ### MATLAB
 
