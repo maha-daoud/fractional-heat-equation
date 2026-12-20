@@ -121,7 +121,7 @@ Run the script:
 python fractional_heat_spectral.py
 ```
 
-The generated figures and animations are saved in the `results` directory.
+The generated figures and animations are saved in the `Results` directory.
 
 ### MATLAB
 
