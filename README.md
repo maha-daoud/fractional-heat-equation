@@ -147,7 +147,7 @@ For further details on the different realizations of the fractional Laplacian on
 
 **M. Daoud and E.-H. Laamri.**  
 [Fractional Laplacians: A Short Survey](https://doi.org/10.3934/dcdss.2021027).  
-*Discrete and Continuous Dynamical Systems – S*, 15(1), 95–116, 2022.
+*Discrete and Continuous Dynamical Systems - S*, 15(1), 95–116, 2022.
 
 ## Author
 
