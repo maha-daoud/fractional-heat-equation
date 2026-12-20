@@ -1,12 +1,19 @@
-# Fractional Heat Equation — Integral Fractional Laplacian
-
+# Fractional Heat Equation - Spectral Fractional Laplacian
 In this repository, we present finite element simulations of a forced fractional heat equation on the unit disk, investigating the influence of the fractional order on the evolution towards a stationary state.
 
+How does the fractional order influence the diffusion process?
+
+This repository illustrates the differences between classical and fractional diffusion through numerical simulations of the fractional heat equation in a two-dimensional periodic domain.
 The numerical methods are implemented in Python, MATLAB and C++.
 
 ## Mathematical Model
 
+We consider the fractional heat equation
+
 ```math
+\frac{\partial u}{\partial t}
++(-\Delta_{\mathrm{per}})^s u=0,
+\qquad 0<s\leq 1.
 \begin{cases}
 \displaystyle\frac{\partial u}{\partial t}+(-\Delta)^s u=1,
 & (t,x)\in(0,T)\times\Omega,\\
@@ -15,12 +22,15 @@ u(0,x)=0, & x\in\Omega.
 \end{cases}
 ```
 
+with periodic boundary conditions on
 The computational domain is the unit disk
 
 ```math
+\Omega=(-10,10)\times(-10,10).
 \Omega=\{x\in\mathbb{R}^2:\ |x|<1\}.
 ```
 
+The initial condition is a smooth, compactly supported function given by
 The nonlocal model is considered for $0<s<1$. For comparison, the case $s=1$ is treated separately using the classical negative Laplacian with homogeneous Dirichlet boundary conditions.
 
 ## Fractional Operator
@@ -28,52 +38,85 @@ The nonlocal model is considered for $0<s<1$. For comparison, the case $s=1$ is 
 For $0<s<1$, the integral fractional Laplacian is defined by
 
 ```math
+u_0(x,y)=
+\begin{cases}
+\displaystyle\exp\left(1-\frac{1}{1-x^2-y^2}\right),
+& x^2+y^2<1,\\
+0,& \text{otherwise}.
+\end{cases}
 (-\Delta)^s u(x)=C_{2,s}\,\mathrm{P.V.}
 \int_{\mathbb{R}^2}\frac{u(x)-u(y)}{|x-y|^{2+2s}}\,dy,
 \qquad
 C_{2,s}=\frac{4^s s\Gamma(1+s)}{\pi\Gamma(1-s)}.
 ```
 
+## Fractional Operator
 The homogeneous exterior Dirichlet condition is imposed by extending the finite element functions by zero outside the disk. In particular, interactions with the exterior are included in the stiffness matrix.
 
+The operator considered here is the spectral fractional Laplacian associated with periodic boundary conditions, also known as the fractional Laplacian on the torus.
 ## Weak Formulation
 
+It is defined through its Fourier representation:
 The bilinear form associated with the operator is
 
 ```math
+\widehat{(-\Delta_{\mathrm{per}})^s u}(k)
+=|k|^{2s}\widehat{u}(k),
+\qquad k\in\frac{2\pi}{20}\mathbb{Z}^2.
 a_s(u,v)=\frac{C_{2,s}}{2}
 \int_{\mathbb{R}^2}\int_{\mathbb{R}^2}
 \frac{(u(x)-u(y))(v(x)-v(y))}{|x-y|^{2+2s}}\,dx\,dy.
 ```
 
+For the zero Fourier mode, the multiplier is set to zero.
+
+The case s = 1 corresponds to the classical negative Laplacian.
+
 ## Numerical Method
 
+The equation is solved using a Fourier spectral method based on the Fast Fourier Transform (FFT).
 - Spatial discretization: continuous piecewise-linear (P1) finite elements on a radial mesh graded towards the boundary.
 - Angular integration: the radial form of the nonlocal kernel is evaluated using a hypergeometric function.
 - Quadrature: 16-point Gauss–Legendre quadrature and transformations for singular element interactions.
 - Time discretization: backward Euler.
 - Linear algebra: Cholesky factorization reused at each time step.
 
+The Fourier coefficients of the solution satisfy
 The fully discrete system reads
 
 ```math
+\frac{d\widehat{u}}{dt}(t,k)
++|k|^{2s}\widehat{u}(t,k)=0.
 (M+\Delta t A_s)U^{n+1}=MU^n+\Delta t F,
 \qquad U^0=0.
 ```
 
+Hence, the solution is evaluated directly in Fourier space:
+
+```math
+\widehat{u}(t,k)
+=e^{-t|k|^{2s}}\widehat{u}_0(k).
+```
 Here M is the mass matrix, A_s is the stiffness matrix and F is the load vector. Radial symmetry reduces the spatial discretization to one dimension; the displayed surfaces are reconstructed from radial finite element solutions. No two-dimensional triangular mesh is used for these simulations.
 
+This approach provides the exact time evolution of the spatially discrete Fourier system, without introducing a time-stepping error.
 For $s=1$, the standard radial Dirichlet stiffness matrix is assembled instead of the integral stiffness matrix.
 
 ### Simulation Parameters
 
 | Parameter | Value |
 |---|---|
+| Spatial dimension | 2 |
+| Domain | (-10,10) × (-10,10) |
+| Boundary conditions | Periodic |
+| Source term | f = 0 |
+| Spatial grid | 256 × 256 |
 | Domain | Unit disk |
 | Boundary conditions | Homogeneous exterior Dirichlet (local Dirichlet at s = 1) |
 | Source term | f = 1 |
 | Initial condition | u₀ = 0 |
 | Fractional orders | 0.2, 0.4, 0.6, 0.8, 1.0 |
+| Final time | T = 0.6 |
 | Radial mesh | 64 P1 elements |
 | Time step | 0.0025 |
 | Final time | T = 5 |
@@ -82,14 +125,18 @@ For $s=1$, the standard radial Dirichlet stiffness matrix is assembled instead o
 
 ### Spatio-Temporal Evolution
 
+![Fractional diffusion](results/fractional_heat_log_heatmaps.gif)
 ![Fractional diffusion](results/forced_diffusion_3d.gif)
 
+The simulations illustrate the influence of the fractional order on the diffusion process using a common logarithmic color scale.
 Evolution of the approximate solutions on a common vertical and color scale.
 
 ### Comparison of Solution Profiles
 
+![Solution profiles](results/fractional_heat_cross_sections.gif)
 ![Solution profiles](results/forced_diffusion_profiles.gif)
 
+Comparison of the solution profiles along y = 0, highlighting the differences in spatial decay between classical and fractional diffusion.
 Comparison of the solution profiles along y = 0, highlighting the effect of the fractional order on the amplitude and spatial behavior of the solution.
 
 ### Normalized Solutions
@@ -102,8 +149,13 @@ The animations use nonuniform physical time samples to make the initial transien
 
 ## Numerical Validation
 
+The implementation includes numerical checks of:
 The exact stationary solution is
 
+- Recovery of the initial condition.
+- Conservation of mass.
+- Decay of the discrete L² energy.
+- Numerical positivity up to round-off errors.
 ```math
 u_{\infty,s}(x)=\frac{(1-|x|^2)^s}{4^s\Gamma(1+s)^2},
 \qquad x\in\Omega.
@@ -122,30 +174,39 @@ The Python and C++ implementations were independently executed for all five orde
 
 ### Python
 
+Install the required libraries:
 Install the dependencies:
 
 ```bash
+python -m pip install numpy matplotlib pillow
 python -m pip install -r requirements.txt
 ```
 
+Run the script:
 Run the simulation and visualization script:
 
 ```bash
+python fractional_heat_spectral.py
 python fractional_heat_integral.py
 ```
 
+The generated figures and animations are saved in the `results` directory.
 The radial solver is implemented in `radial_fem.py`. The generated GIFs, PNG figures and validation data are saved in `results/`.
 
 ### MATLAB
 
+Run the following command:
 From the repository folder in MATLAB, run:
 
 ```matlab
+fractional_heat_spectral
 fractional_heat_integral
 ```
 
+The generated figures and animations are saved in the `results_matlab` directory.
 The script assembles the radial finite element matrices and generates the figures and animations in `results_matlab/`. A recent MATLAB release with `tiledlayout` and `clim` is required. The MATLAB implementation has not yet been executed in MATLAB.
 
+The Python implementation has been tested successfully. The MATLAB implementation has not yet been executed in MATLAB.
 ### C++
 
 The standalone C++17 implementation assembles the mass and stiffness matrices, applies Cholesky factorization, performs implicit Euler integration and exports the radial numerical solutions as CSV files. No third-party C++ library is required.
@@ -171,6 +232,7 @@ All implementations are configured for the five orders in the parameter table. T
 
 ## References
 
+For a detailed study of the fractional Laplacian on the torus, see:
 For the analytical stationary solution:
 
 **B. Dyda.**  
@@ -179,18 +241,25 @@ For the analytical stationary solution:
 
 For a general finite element implementation on two-dimensional triangular meshes (independent of the radial implementation used here):
 
+**L. Roncal and P. R. Stinga.**  
+[Fractional Laplacian on the Torus](https://doi.org/10.1142/S0219199715500339).  
+*Communications in Contemporary Mathematics*, 18(3), 2016.
 **G. Acosta, F. M. Bersetche and J. P. Borthagaray.**  
 [A Short FE Implementation for a 2D Homogeneous Dirichlet Problem of a Fractional Laplacian](https://doi.org/10.1016/j.camwa.2017.05.026).  
 *Computers & Mathematics with Applications*, 74(4), 784–816, 2017.
 
+For further details on the different realizations of the fractional Laplacian on bounded domains and their mathematical properties, see our survey:
 For a broader overview of the different realizations of the fractional Laplacian on bounded domains and their mathematical properties, see our survey:
 
 **M. Daoud and E.-H. Laamri.**  
 [Fractional Laplacians: A Short Survey](https://doi.org/10.3934/dcdss.2021027).  
+*Discrete and Continuous Dynamical Systems - S*, 15(1), 95–116, 2022.
 *Discrete and Continuous Dynamical Systems – S*, 15(1), 95–116, 2022.
 
 ## Author
 
 **Maha Daoud**
 
+[Personal Website](https://sites.google.com/view/mahadaoud/) |
+[Simulation Gallery](https://sites.google.com/view/mahadaoud/simulation-gallery)
 [Personal Website](https://sites.google.com/view/mahadaoud/) | [Simulation Gallery](https://sites.google.com/view/mahadaoud/simulation-gallery)
