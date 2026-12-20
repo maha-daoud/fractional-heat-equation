@@ -1,5 +1,5 @@
 
-# Fractional Heat Equation - Spectral Fractional Laplacian
+# Fractional Heat Equation — Spectral Fractional Laplacian
 
 How does the fractional order influence the diffusion process?
 
@@ -12,7 +12,7 @@ We consider the fractional heat equation
 ```math
 \frac{\partial u}{\partial t}
 +(-\Delta_{\mathrm{per}})^s u=0,
-\quad 0< s\leq 1.
+\qquad 0<s\leq 1.
 ```
 
 with periodic boundary conditions on
@@ -34,7 +34,7 @@ u_0(x,y)=
 
 ## Fractional Operator
 
-The operator considered here is the spectral fractional Laplacian associated with periodic boundary conditions.
+The operator considered here is the spectral fractional Laplacian associated with periodic boundary conditions, also known as the fractional Laplacian on the torus.
 
 It is defined through its Fourier representation:
 
@@ -46,7 +46,7 @@ It is defined through its Fourier representation:
 
 For the zero Fourier mode, the multiplier is set to zero.
 
-The case s = 1 corresponds to the classical Laplacian.
+The case s = 1 corresponds to the classical negative Laplacian.
 
 ## Numerical Method
 
@@ -110,7 +110,7 @@ The implementation includes numerical checks of:
 Install the required libraries:
 
 ```bash
-pip install -r requirements.txt
+python -m pip install numpy matplotlib pillow
 ```
 
 Run the script:
@@ -126,31 +126,22 @@ The generated figures and animations are saved in the `results` directory.
 Run the following command:
 
 ```matlab
-fractional_heat_spectral.m
+fractional_heat_spectral
 ```
 
-The figures and animations are saved in the `results_matlab` directory.
+The generated figures and animations are saved in the `results_matlab` directory.
 
 The Python implementation has been tested successfully. The MATLAB implementation has not yet been executed in MATLAB.
 
-## Reference
-
-
 ## References
 
-The operator considered in these simulations is the spectral
-fractional Laplacian associated with periodic boundary conditions,
-also known as the fractional Laplacian on the torus.
-
-For a detailed study of this operator, see:
+For a detailed study of the fractional Laplacian on the torus, see:
 
 **L. Roncal and P. R. Stinga.**  
 [Fractional Laplacian on the Torus](https://doi.org/10.1142/S0219199715500339).  
 *Communications in Contemporary Mathematics*, 18(3), 2016.
 
-For a broader overview of the different realizations of the
-fractional Laplacian on bounded domains and their mathematical
-properties, see our survey:
+For further details on the different realizations of the fractional Laplacian on bounded domains and their mathematical properties, see our survey:
 
 **M. Daoud and E.-H. Laamri.**  
 [Fractional Laplacians: A Short Survey](https://doi.org/10.3934/dcdss.2021027).  
