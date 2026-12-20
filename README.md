@@ -12,7 +12,7 @@ We consider the fractional heat equation
 ```math
 \frac{\partial u}{\partial t}
 +(-\Delta_{\mathrm{per}})^s u=0,
-\qquad 0<s\leq 1.
+\quad 0< s\leq 1.
 ```
 
 with periodic boundary conditions on
@@ -116,7 +116,7 @@ pip install -r requirements.txt
 Run the script:
 
 ```bash
-python fractional_laplacian_gifs.py
+python fractional_heat_spectral.py
 ```
 
 The generated figures and animations are saved in the `results` directory.
@@ -126,7 +126,7 @@ The generated figures and animations are saved in the `results` directory.
 Run the following command:
 
 ```matlab
-fractional_laplacian_gifs
+fractional_heat_spectral.m
 ```
 
 The figures and animations are saved in the `results_matlab` directory.
@@ -135,9 +135,22 @@ The Python implementation has been tested successfully. The MATLAB implementatio
 
 ## Reference
 
-Several realizations of the fractional Laplacian can be considered on bounded domains, each with its own mathematical and numerical properties.
 
-For further details on their definitions, properties and differences, see our survey:
+## References
+
+The operator considered in these simulations is the spectral
+fractional Laplacian associated with periodic boundary conditions,
+also known as the fractional Laplacian on the torus.
+
+For a detailed study of this operator, see:
+
+**L. Roncal and P. R. Stinga.**  
+[Fractional Laplacian on the Torus](https://doi.org/10.1142/S0219199715500339).  
+*Communications in Contemporary Mathematics*, 18(3), 2016.
+
+For a broader overview of the different realizations of the
+fractional Laplacian on bounded domains and their mathematical
+properties, see our survey:
 
 **M. Daoud and E.-H. Laamri.**  
 [Fractional Laplacians: A Short Survey](https://doi.org/10.3934/dcdss.2021027).  
@@ -147,4 +160,5 @@ For further details on their definitions, properties and differences, see our su
 
 **Maha Daoud**
 
-[Personal Website](https://sites.google.com/view/mahadaoud/) | [Simulation Gallery](https://sites.google.com/view/mahadaoud/simulation-gallery)
+[Personal Website](https://sites.google.com/view/mahadaoud/) |
+[Simulation Gallery](https://sites.google.com/view/mahadaoud/simulation-gallery)
