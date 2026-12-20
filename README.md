@@ -133,7 +133,6 @@ fractional_heat_spectral
 
 The generated figures and animations are saved in the `results_matlab` directory.
 
-The Python implementation has been tested successfully. The MATLAB implementation has not yet been executed in MATLAB.
 
 ## References
 
