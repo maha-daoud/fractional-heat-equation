@@ -1,5 +1,5 @@
 
-# From Local to Nonlocal Diffusion
+# Fractional Heat Equation - Spectral Fractional Laplacian
 
 How does the fractional order influence the diffusion process?
 
